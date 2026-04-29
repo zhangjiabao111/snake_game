@@ -395,10 +395,10 @@ watch(currentDifficulty, () => {
           class="snake-segment"
           :class="{ 'snake-head': index === 0 }"
           :style="{
-            width: cellSize * 0.85 + 'px',
-            height: cellSize * 0.85 + 'px',
-            left: segment.x * cellSize + cellSize * 0.075 + 'px',
-            top: segment.y * cellSize + cellSize * 0.075 + 'px',
+            width: cellSize * 0.75 + 'px',
+            height: cellSize * 0.75 + 'px',
+            left: segment.x * cellSize + cellSize * 0.125 + 'px',
+            top: segment.y * cellSize + cellSize * 0.125 + 'px',
             opacity: index === 0 ? 1 : 1 - (index * 0.02)
           }"
         ></div>
@@ -406,10 +406,10 @@ watch(currentDifficulty, () => {
         <div 
           class="food"
           :style="{
-            width: cellSize * 0.8 + 'px',
-            height: cellSize * 0.8 + 'px',
-            left: food.x * cellSize + cellSize * 0.1 + 'px',
-            top: food.y * cellSize + cellSize * 0.1 + 'px'
+            width: cellSize * 0.7 + 'px',
+            height: cellSize * 0.7 + 'px',
+            left: food.x * cellSize + cellSize * 0.15 + 'px',
+            top: food.y * cellSize + cellSize * 0.15 + 'px'
           }"
         ></div>
 
@@ -417,10 +417,10 @@ watch(currentDifficulty, () => {
           v-if="obstacle"
           class="obstacle"
           :style="{
-            width: cellSize * 0.8 + 'px',
-            height: cellSize * 0.8 + 'px',
-            left: obstacle.x * cellSize + cellSize * 0.1 + 'px',
-            top: obstacle.y * cellSize + cellSize * 0.1 + 'px'
+            width: cellSize * 0.7 + 'px',
+            height: cellSize * 0.7 + 'px',
+            left: obstacle.x * cellSize + cellSize * 0.15 + 'px',
+            top: obstacle.y * cellSize + cellSize * 0.15 + 'px'
           }"
         ></div>
 
@@ -655,14 +655,15 @@ watch(currentDifficulty, () => {
     linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
   background-size: 20px 20px;
   border-radius: 12px;
-  overflow: hidden;
+  padding: 6px;
+  box-sizing: border-box;
 }
 
 .snake-segment {
   position: absolute;
   border-radius: 4px;
   background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);
-  box-shadow: 0 2px 8px rgba(74, 222, 128, 0.5);
+  box-shadow: 0 1px 4px rgba(74, 222, 128, 0.4);
   transition: all 0.1s ease;
   z-index: 10;
   box-sizing: border-box;
@@ -670,7 +671,7 @@ watch(currentDifficulty, () => {
 
 .snake-head {
   background: linear-gradient(135deg, #86efac 0%, #4ade80 100%);
-  box-shadow: 0 0 15px rgba(74, 222, 128, 0.8);
+  box-shadow: 0 0 8px rgba(74, 222, 128, 0.6);
   border-radius: 6px;
 }
 
@@ -678,7 +679,7 @@ watch(currentDifficulty, () => {
   position: absolute;
   border-radius: 50%;
   background: radial-gradient(circle, #ff6b6b 0%, #ee5a5a 100%);
-  box-shadow: 0 0 20px rgba(255, 107, 107, 0.7);
+  box-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
   animation: pulse 1.5s ease-in-out infinite;
   z-index: 5;
   box-sizing: border-box;
@@ -688,7 +689,7 @@ watch(currentDifficulty, () => {
   position: absolute;
   border-radius: 4px;
   background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
-  box-shadow: 0 0 20px rgba(139, 92, 246, 0.8);
+  box-shadow: 0 0 10px rgba(139, 92, 246, 0.6);
   animation: obstacle-pulse 1s ease-in-out infinite;
   z-index: 8;
   box-sizing: border-box;
@@ -696,11 +697,11 @@ watch(currentDifficulty, () => {
 
 @keyframes pulse {
   0%, 100% {
-    transform: scale(0.9);
+    transform: scale(0.95);
     opacity: 1;
   }
   50% {
-    transform: scale(1.1);
+    transform: scale(1.05);
     opacity: 0.8;
   }
 }
