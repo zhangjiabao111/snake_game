@@ -395,11 +395,10 @@ watch(currentDifficulty, () => {
           class="snake-segment"
           :class="{ 'snake-head': index === 0 }"
           :style="{
-            width: cellSize + 'px',
-            height: cellSize + 'px',
-            left: segment.x * cellSize + 'px',
-            top: segment.y * cellSize + 'px',
-            transform: index === 0 ? 'scale(1.05)' : 'scale(0.95)',
+            width: cellSize * 0.85 + 'px',
+            height: cellSize * 0.85 + 'px',
+            left: segment.x * cellSize + cellSize * 0.075 + 'px',
+            top: segment.y * cellSize + cellSize * 0.075 + 'px',
             opacity: index === 0 ? 1 : 1 - (index * 0.02)
           }"
         ></div>
@@ -407,10 +406,10 @@ watch(currentDifficulty, () => {
         <div 
           class="food"
           :style="{
-            width: cellSize + 'px',
-            height: cellSize + 'px',
-            left: food.x * cellSize + 'px',
-            top: food.y * cellSize + 'px'
+            width: cellSize * 0.8 + 'px',
+            height: cellSize * 0.8 + 'px',
+            left: food.x * cellSize + cellSize * 0.1 + 'px',
+            top: food.y * cellSize + cellSize * 0.1 + 'px'
           }"
         ></div>
 
@@ -418,10 +417,10 @@ watch(currentDifficulty, () => {
           v-if="obstacle"
           class="obstacle"
           :style="{
-            width: cellSize + 'px',
-            height: cellSize + 'px',
-            left: obstacle.x * cellSize + 'px',
-            top: obstacle.y * cellSize + 'px'
+            width: cellSize * 0.8 + 'px',
+            height: cellSize * 0.8 + 'px',
+            left: obstacle.x * cellSize + cellSize * 0.1 + 'px',
+            top: obstacle.y * cellSize + cellSize * 0.1 + 'px'
           }"
         ></div>
 
@@ -645,7 +644,7 @@ watch(currentDifficulty, () => {
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
   background: rgba(0, 0, 0, 0.3);
   border: 3px solid rgba(255, 255, 255, 0.1);
-  padding: 4px;
+  padding: 12px;
 }
 
 .game-canvas {
