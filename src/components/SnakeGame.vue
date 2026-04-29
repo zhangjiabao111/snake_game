@@ -9,7 +9,7 @@ const DIRECTION = {
 }
 
 const GRID_SIZE = 20
-const INITIAL_SPEED = 150
+const INITIAL_SPEED = 250
 const SPEED_INCREMENT = 2
 
 const gameState = ref('idle')
@@ -137,11 +137,12 @@ const restartGame = () => {
 }
 
 const changeDirection = (newDir) => {
+  const currentDir = nextDirection.value
   if (
-    (newDir === DIRECTION.UP && direction.value === DIRECTION.DOWN) ||
-    (newDir === DIRECTION.DOWN && direction.value === DIRECTION.UP) ||
-    (newDir === DIRECTION.LEFT && direction.value === DIRECTION.RIGHT) ||
-    (newDir === DIRECTION.RIGHT && direction.value === DIRECTION.LEFT)
+    (newDir === DIRECTION.UP && currentDir === DIRECTION.DOWN) ||
+    (newDir === DIRECTION.DOWN && currentDir === DIRECTION.UP) ||
+    (newDir === DIRECTION.LEFT && currentDir === DIRECTION.RIGHT) ||
+    (newDir === DIRECTION.RIGHT && currentDir === DIRECTION.LEFT)
   ) {
     return
   }
